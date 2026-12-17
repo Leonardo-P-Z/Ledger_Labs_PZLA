@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Iniciar sesión | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/login.css">
+    <script src="/assets/login.js" defer></script>
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="login-aside" aria-label="Ledger Labs">
+        <a class="brand" href="/login">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="aside-content">
+          <span class="aside-kicker">ADMINISTRACIÓN TRANSPARENTE</span>
+          <h1>Las finanzas de tu asociación, en orden.</h1>
+          <p>Un espacio seguro para consultar cuotas, pagos y movimientos de la asociación.</p>
+          <div class="finance-art" aria-hidden="true">
+            <div class="art-card art-card-back">
+              <span class="art-card-line"></span>
+              <span class="art-card-line short"></span>
+              <span class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="art-card art-card-front">
+              <span class="art-dot"></span>
+              <span class="art-card-caption">FONDO DISPONIBLE</span>
+              <strong>$48,250.00</strong>
+              <span class="art-card-change">↑ Balance actualizado</span>
+            </div>
+            <span class="art-orbit orbit-one"></span>
+            <span class="art-orbit orbit-two"></span>
+          </div>
+        </div>
+        <p class="aside-footer">Una gestión clara fortalece nuestra comunidad.</p>
+      </section>
+
+      <section class="login-main">
+        <div class="login-card">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">L</span>
+            <span class="brand-copy">
+              <strong>Ledger Labs</strong>
+              <small>Control financiero</small>
+            </span>
+          </div>
+          <div class="login-heading">
+            <span class="welcome-icon" aria-hidden="true">↗</span>
+            <p class="eyebrow">PORTAL DE ASOCIADOS</p>
+            <h2>Bienvenido de nuevo</h2>
+            <p>Ingresa tus credenciales para continuar.</p>
+          </div>
+
+          <form id="login-form" class="login-form">
+            <label for="email">Correo electrónico</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">@</span>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="username"
+                placeholder="nombre@ejemplo.com"
+                maxlength="100"
+                required
+                autofocus
+              >
+            </div>
+
+            <div class="password-label">
+              <label for="password">Contraseña</label>
+            </div>
+            <div class="input-wrap">
+              <span class="input-icon lock-icon" aria-hidden="true">▣</span>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Ingresa tu contraseña"
+                maxlength="1024"
+                required
+              >
+              <button
+                class="password-toggle"
+                id="password-toggle"
+                type="button"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >Mostrar</button>
+            </div>
+
+            <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
+            <button class="submit-button" id="submit-button" type="submit">
+              <span>Iniciar sesión</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="login-divider"><span>ACCESO SEGURO</span></div>
+          <p class="login-help">¿Necesitas una cuenta? <span>Contacta al administrador de la asociación.</span></p>
+        </div>
+        <footer class="login-footer">
+          <span>© 2026 Ledger Labs</span>
+          <span><i></i> Conexión protegida</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

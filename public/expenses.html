@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Egresos | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/charges.css">
+    <script src="/assets/expenses.js" defer></script>
+  </head>
+  <body>
+    <main class="charges-page">
+      <header class="charges-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="charges-topbar-actions">
+          <a class="back-link" href="/">← Volver al resumen</a>
+          <button class="button button-secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="charges-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1>Egresos</h1>
+          <p class="page-description">Registra y consulta los gastos de la asociación.</p>
+        </div>
+      </section>
+
+      <section class="panel charge-form-panel expense-form-panel" aria-labelledby="expense-form-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="expense-form-heading">Registrar egreso</h2>
+            <p>Selecciona la fecha en que se realizó el gasto.</p>
+          </div>
+          <span class="charge-form-icon extra-icon" aria-hidden="true">↗</span>
+        </div>
+        <form id="expense-form" class="charge-form">
+          <label for="expense-concept">Concepto</label>
+          <input id="expense-concept" name="concept" type="text" maxlength="150" placeholder="Ej. Servicio de internet" required>
+
+          <div class="form-pair">
+            <div>
+              <label for="expense-category">Categoría</label>
+              <input id="expense-category" name="category" type="text" maxlength="60" placeholder="Ej. Servicios" required>
+            </div>
+            <div>
+              <label for="expense-date">Fecha del gasto</label>
+              <input id="expense-date" name="date" type="date" required>
+            </div>
+          </div>
+
+          <label for="expense-amount">Monto</label>
+          <div class="money-input">
+            <span aria-hidden="true">$</span>
+            <input id="expense-amount" name="amount" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="0.00" required>
+            <span class="currency-code">MXN</span>
+          </div>
+
+          <label for="expense-reference">Referencia o comprobante <span>(opcional)</span></label>
+          <input id="expense-reference" name="reference" type="text" maxlength="100" placeholder="Folio, proveedor o referencia">
+          <p class="charge-message" id="expense-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary charge-submit" id="expense-submit" type="submit">Registrar egreso</button>
+        </form>
+      </section>
+
+      <section class="panel charges-list-panel expenses-list-panel" aria-labelledby="expenses-list-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="expenses-list-heading">Egresos recientes</h2>
+            <p id="expenses-count">Cargando egresos...</p>
+          </div>
+          <button class="refresh-button" id="refresh-expenses" type="button" aria-label="Actualizar egresos">↻</button>
+        </div>
+        <p class="list-message" id="expenses-list-message" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="charges-table expenses-table">
+            <thead>
+              <tr>
+                <th scope="col">Concepto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Referencia</th>
+                <th scope="col">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-table-body">
+              <tr><td class="empty-row" colspan="5">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="charges-footer">Los egresos registrados actualizan el saldo y los reportes financieros.</p>
+    </main>
+  </body>
+</html>

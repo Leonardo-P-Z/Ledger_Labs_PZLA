@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Corte de caja | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/charges.css">
+    <link rel="stylesheet" href="/assets/cash-cuts.css">
+    <script src="/assets/cash-cuts.js" defer></script>
+  </head>
+  <body>
+    <main class="charges-page cash-cuts-page">
+      <header class="charges-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="charges-topbar-actions">
+          <a class="back-link" href="/">← Volver al resumen</a>
+          <button class="button button-secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="charges-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1>Corte de caja</h1>
+          <p class="page-description">Consulta el balance acumulado y los movimientos de un periodo.</p>
+        </div>
+      </section>
+
+      <section class="panel cash-cut-filter-panel" aria-labelledby="cash-cut-filter-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="cash-cut-filter-heading">Periodo del corte</h2>
+            <p>El saldo inicial incluye movimientos anteriores al primer día seleccionado.</p>
+          </div>
+        </div>
+        <form id="cash-cut-form" class="cash-cut-filter">
+          <div>
+            <label for="cash-cut-start">Desde</label>
+            <input id="cash-cut-start" name="startDate" type="date" required>
+          </div>
+          <div>
+            <label for="cash-cut-end">Hasta</label>
+            <input id="cash-cut-end" name="endDate" type="date" required>
+          </div>
+          <button class="button button-primary" id="run-cash-cut" type="submit">Generar corte</button>
+          <button class="button button-secondary" id="export-cash-cut" type="button" disabled>Exportar CSV</button>
+        </form>
+        <p class="list-message" id="cash-cut-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="cash-cut-summary" aria-label="Resumen del corte">
+        <article class="metric-card">
+          <div class="metric-top"><span>Saldo inicial</span><span class="metric-icon icon-blue" aria-hidden="true">↗</span></div>
+          <p class="metric-value" id="opening-balance">—</p>
+          <p class="metric-note">Antes del periodo seleccionado</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Ingresos del periodo</span><span class="metric-icon icon-green" aria-hidden="true">↙</span></div>
+          <p class="metric-value" id="period-income">—</p>
+          <p class="metric-note">Pagos recibidos</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Egresos del periodo</span><span class="metric-icon icon-orange" aria-hidden="true">↗</span></div>
+          <p class="metric-value" id="period-expenses">—</p>
+          <p class="metric-note">Gastos registrados</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>Flujo neto</span><span class="metric-icon icon-purple" aria-hidden="true">±</span></div>
+          <p class="metric-value" id="period-net">—</p>
+          <p class="metric-note">Ingresos menos egresos</p>
+        </article>
+        <article class="metric-card closing-balance-card">
+          <div class="metric-top"><span>Saldo final</span><span class="metric-icon icon-green" aria-hidden="true">$</span></div>
+          <p class="metric-value" id="closing-balance">—</p>
+          <p class="metric-note">Saldo inicial más flujo neto</p>
+        </article>
+      </section>
+
+      <section class="panel cash-cut-methods-panel" aria-labelledby="income-methods-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="income-methods-heading">Ingresos por método de pago</h2>
+            <p>Importes de los recibos registrados en el periodo.</p>
+          </div>
+        </div>
+        <div class="method-breakdown" id="income-methods">
+          <p class="empty-note">Genera un corte para ver el desglose.</p>
+        </div>
+      </section>
+
+      <section class="panel cash-cut-details-panel" aria-labelledby="cash-cut-incomes-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="cash-cut-incomes-heading">Detalle de ingresos</h2>
+            <p id="cash-cut-income-count">Selecciona un periodo.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="charges-table cash-cut-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Recibo</th>
+                <th scope="col">Socio</th>
+                <th scope="col">Concepto</th>
+                <th scope="col">Método</th>
+                <th scope="col">Monto aplicado</th>
+              </tr>
+            </thead>
+            <tbody id="cash-cut-income-body">
+              <tr><td class="empty-row" colspan="6">Genera un corte para consultar los ingresos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel cash-cut-details-panel" aria-labelledby="cash-cut-expenses-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="cash-cut-expenses-heading">Detalle de egresos</h2>
+            <p id="cash-cut-expense-count">Selecciona un periodo.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="charges-table cash-cut-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Concepto</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Referencia</th>
+                <th scope="col">Registrado por</th>
+                <th scope="col">Monto</th>
+              </tr>
+            </thead>
+            <tbody id="cash-cut-expense-body">
+              <tr><td class="empty-row" colspan="6">Genera un corte para consultar los egresos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="charges-footer">El saldo final es el balance registrado de la asociación; no sustituye un conteo físico de efectivo.</p>
+    </main>
+  </body>
+</html>

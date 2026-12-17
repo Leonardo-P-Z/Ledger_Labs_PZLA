@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Cargos y cuotas | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/charges.css">
+    <script src="/assets/charges.js" defer></script>
+  </head>
+  <body>
+    <main class="charges-page">
+      <header class="charges-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="charges-topbar-actions">
+          <a class="back-link" href="/">← Volver al resumen</a>
+          <button class="button button-secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="charges-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1>Cargos y cuotas</h1>
+          <p class="page-description">Genera las cuotas ordinarias y asigna cargos extraordinarios.</p>
+        </div>
+      </section>
+
+      <section class="charge-forms" aria-label="Crear cargos">
+        <article class="panel charge-form-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Generar cuota mensual</h2>
+              <p>Usa la cuota base de cada socio activo. No duplica periodos existentes.</p>
+            </div>
+            <span class="charge-form-icon monthly-icon" aria-hidden="true">↻</span>
+          </div>
+          <form id="monthly-form" class="charge-form">
+            <div class="form-pair">
+              <div>
+                <label for="period-month">Mes</label>
+                <select id="period-month" name="month" required>
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+              </div>
+              <div>
+                <label for="period-year">Año</label>
+                <input id="period-year" name="year" type="number" min="1" max="9999" required>
+              </div>
+            </div>
+            <label for="monthly-due-date">Fecha de vencimiento <span>(opcional)</span></label>
+            <input id="monthly-due-date" name="dueDate" type="date">
+            <p class="charge-message" id="monthly-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary charge-submit" id="monthly-submit" type="submit">Generar cuotas</button>
+          </form>
+        </article>
+
+        <article class="panel charge-form-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Cargo extraordinario</h2>
+              <p>Asigna un concepto e importe a un socio o a todo el padrón activo.</p>
+            </div>
+            <span class="charge-form-icon extra-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="extraordinary-form" class="charge-form">
+            <label for="extra-concept">Concepto</label>
+            <input id="extra-concept" name="concept" type="text" maxlength="150" placeholder="Ej. Cooperación evento anual" required>
+
+            <div class="form-pair">
+              <div>
+                <label for="extra-amount">Monto</label>
+                <div class="money-input">
+                  <span aria-hidden="true">$</span>
+                  <input id="extra-amount" name="amount" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="0.00" required>
+                  <span class="currency-code">MXN</span>
+                </div>
+              </div>
+              <div>
+                <label for="extra-member">Asignar a</label>
+                <select id="extra-member" name="memberId" required>
+                  <option value="all">Todos los socios activos</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="extra-due-date">Fecha de vencimiento <span>(opcional)</span></label>
+            <input id="extra-due-date" name="dueDate" type="date">
+            <p class="charge-message" id="extraordinary-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary charge-submit" id="extraordinary-submit" type="submit">Asignar cargo</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel charges-list-panel" aria-labelledby="charges-list-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="charges-list-heading">Cargos recientes</h2>
+            <p id="charges-count">Cargando cargos...</p>
+          </div>
+          <button class="refresh-button" id="refresh-charges" type="button" aria-label="Actualizar cargos">↻</button>
+        </div>
+        <p class="list-message" id="list-message" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="charges-table">
+            <thead>
+              <tr>
+                <th scope="col">Socio</th>
+                <th scope="col">Concepto</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Emisión</th>
+                <th scope="col">Monto</th>
+                <th scope="col">Pendiente</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="charges-table-body">
+              <tr><td class="empty-row" colspan="7">Cargando...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="charges-footer">Las cuotas mensuales se generan una sola vez por socio y periodo.</p>
+    </main>
+  </body>
+</html>

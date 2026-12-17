@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Socios | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/members.css">
+    <script src="/assets/members.js" defer></script>
+  </head>
+  <body>
+    <main class="members-page">
+      <header class="members-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="members-topbar-actions">
+          <a class="back-link" href="/">← Volver al resumen</a>
+          <button class="button button-secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="members-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1>Socios</h1>
+          <p class="page-description">Registra miembros y administra sus datos de acceso.</p>
+        </div>
+      </section>
+
+      <div class="members-layout">
+        <section class="panel member-form-panel" aria-labelledby="member-form-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="member-form-heading">Agregar socio</h2>
+              <p id="member-form-description">La contraseña se guardará como un hash seguro.</p>
+            </div>
+            <span class="form-heading-icon" aria-hidden="true">＋</span>
+          </div>
+
+          <form id="member-form" class="member-form">
+            <label for="number">Número de socio</label>
+            <input id="number" name="number" type="text" maxlength="20" placeholder="Cargando número..." readonly required aria-describedby="number-hint">
+            <p class="field-hint" id="number-hint">Se asigna automáticamente según el último número registrado.</p>
+
+            <label for="name">Nombre completo</label>
+            <input id="name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Nombre y apellidos" required>
+
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="socio@ejemplo.com" required>
+
+            <label for="monthly-fee">Cuota mensual</label>
+            <div class="money-input">
+              <span aria-hidden="true">$</span>
+              <input id="monthly-fee" name="monthlyFee" type="number" min="0" max="99999999.99" step="0.01" value="500.00" required>
+              <span class="currency-code">MXN</span>
+            </div>
+
+            <label for="password" id="password-label">Contraseña inicial</label>
+            <input id="password" name="password" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+
+            <label for="password-confirmation" id="password-confirmation-label">Confirmar contraseña</label>
+            <input id="password-confirmation" name="passwordConfirmation" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+            <p class="field-hint" id="password-hint">Usa al menos 12 caracteres y comparte la contraseña de forma segura con el socio.</p>
+
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            <div class="member-form-actions">
+              <button class="button button-secondary cancel-edit-button" id="cancel-edit" type="button" hidden>Cancelar edición</button>
+              <button class="button button-primary submit-member-button" id="submit-member" type="submit">
+              Crear cuenta de socio
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel member-list-panel" aria-labelledby="member-list-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="member-list-heading">Miembros registrados</h2>
+              <p id="member-count">Cargando socios...</p>
+            </div>
+            <button class="refresh-button" id="refresh-members" type="button" aria-label="Actualizar lista">↻</button>
+          </div>
+          <p class="list-message" id="list-message" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="members-table">
+              <thead>
+                <tr>
+                  <th scope="col">Socio</th>
+                  <th scope="col">Número</th>
+                  <th scope="col">Cuota mensual</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-body">
+                <tr><td class="empty-row" colspan="4">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p class="members-footer">Selecciona un socio de la lista para editar sus datos.</p>
+    </main>
+  </body>
+</html>

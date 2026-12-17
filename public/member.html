@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Portal del socio | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/member.css">
+    <script src="/assets/member.js" defer></script>
+  </head>
+  <body>
+    <main class="member-shell">
+      <header class="member-header">
+        <a class="brand" href="/member">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Portal del socio</small>
+          </span>
+        </a>
+        <div class="member-actions">
+          <span class="member-identity">
+            <span class="member-name" id="member-name">Socio</span>
+            <small id="member-number"></small>
+          </span>
+          <button class="logout-button" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+      <div class="member-content">
+        <section class="member-heading">
+          <div>
+            <p class="eyebrow">PORTAL DEL SOCIO</p>
+            <h1>Hola, <span id="member-first-name">socio</span></h1>
+            <p>Consulta tus cuotas, pagos y saldo pendiente.</p>
+          </div>
+          <span class="privacy-note"><span aria-hidden="true">●</span> Información privada de tu cuenta</span>
+        </section>
+
+        <p class="statement-message" id="statement-message" role="status" aria-live="polite">Cargando tu estado de cuenta...</p>
+
+        <section class="member-metrics" aria-label="Resumen de mi cuenta">
+          <article class="member-metric">
+            <span>Saldo pendiente</span>
+            <strong id="outstanding-balance">—</strong>
+            <small>Saldo por liquidar</small>
+          </article>
+          <article class="member-metric">
+            <span>Total abonado</span>
+            <strong id="total-paid">—</strong>
+            <small>Pagos registrados</small>
+          </article>
+          <article class="member-metric">
+            <span>Cargos pendientes</span>
+            <strong id="pending-count">—</strong>
+            <small id="charge-count">Cargos en tu cuenta</small>
+          </article>
+        </section>
+
+        <section class="member-panel" aria-labelledby="charges-heading">
+          <div class="member-panel-heading">
+            <div>
+              <h2 id="charges-heading">Mis cargos</h2>
+              <p>Cuotas ordinarias y cargos extraordinarios asignados a tu cuenta</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="statement-table">
+              <thead>
+                <tr>
+                  <th scope="col">Concepto</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Pagado</th>
+                  <th scope="col">Pendiente</th>
+                </tr>
+              </thead>
+              <tbody id="charges-body">
+                <tr><td class="empty-row" colspan="6">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="member-panel" aria-labelledby="payments-heading">
+          <div class="member-panel-heading">
+            <div>
+              <h2 id="payments-heading">Historial de pagos</h2>
+              <p>Recibos y abonos registrados a tu nombre</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="statement-table payments-table">
+              <thead>
+                <tr>
+                  <th scope="col">Recibo</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Aplicado a</th>
+                  <th scope="col">Método</th>
+                  <th scope="col">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="payments-body">
+                <tr><td class="empty-row" colspan="5">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <footer class="member-footer">Ledger Labs · Control financiero</footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <title>Registrar pago | Ledger Labs</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <link rel="stylesheet" href="/assets/payments.css">
+    <script src="/assets/payments.js" defer></script>
+  </head>
+  <body>
+    <main class="payments-page">
+      <header class="payments-topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-copy">
+            <strong>Ledger Labs</strong>
+            <small>Control financiero</small>
+          </span>
+        </a>
+        <div class="payments-topbar-actions">
+          <a class="back-link" href="/">← Volver al resumen</a>
+          <button class="button button-secondary" id="logout-button" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <section class="payments-heading">
+        <div>
+          <p class="eyebrow">ADMINISTRACIÓN</p>
+          <h1>Registrar pago</h1>
+          <p class="page-description">Registra pagos completos o abonos a uno o varios cargos.</p>
+        </div>
+      </section>
+
+      <section class="panel payment-form-panel" aria-labelledby="payment-form-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="payment-form-heading">Nuevo recibo</h2>
+            <p>Los cargos y el socio deben corresponder. No se permiten abonos mayores al saldo.</p>
+          </div>
+          <span class="payment-form-icon" aria-hidden="true">↙</span>
+        </div>
+
+        <form id="payment-form" class="payment-form">
+          <div class="payment-top-fields">
+            <div>
+              <label for="payment-member">Socio</label>
+              <select id="payment-member" name="memberId" required>
+                <option value="">Selecciona un socio</option>
+              </select>
+            </div>
+            <div>
+              <label for="payment-method">Método de pago</label>
+              <select id="payment-method" name="method" required>
+                <option value="EFECTIVO">Efectivo</option>
+                <option value="TRANSFERENCIA">Transferencia</option>
+                <option value="TARJETA">Tarjeta</option>
+              </select>
+            </div>
+            <div>
+              <label for="payment-reference">Referencia <span>(opcional)</span></label>
+              <input id="payment-reference" name="reference" type="text" maxlength="80" placeholder="Folio o referencia">
+            </div>
+          </div>
+
+          <div class="open-charges-heading">
+            <div>
+              <h3>Cargos con saldo pendiente</h3>
+              <p id="open-charges-caption">Selecciona un socio para consultar sus cargos.</p>
+            </div>
+          </div>
+          <p class="payment-message" id="open-charges-message" role="status" aria-live="polite"></p>
+          <div class="open-charges-list" id="open-charges-list">
+            <p class="charges-empty">Selecciona un socio para ver sus cargos pendientes.</p>
+          </div>
+          <p class="payment-message" id="allocation-message" role="status" aria-live="polite"></p>
+
+          <div class="payment-submit-row">
+            <div class="payment-total">
+              <span>Total del recibo</span>
+              <strong id="payment-total">$0.00</strong>
+            </div>
+            <button class="button button-primary submit-payment-button" id="submit-payment" type="submit" disabled>
+              Registrar pago
+            </button>
+          </div>
+          <p class="payment-message form-payment-message" id="payment-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel recent-payments-panel" aria-labelledby="recent-payments-heading">
+        <div class="panel-heading">
+          <div>
+            <h2 id="recent-payments-heading">Pagos recientes</h2>
+            <p id="payments-count">Cargando recibos...</p>
+          </div>
+          <button class="refresh-button" id="refresh-payments" type="button" aria-label="Actualizar recibos">↻</button>
+        </div>
+        <p class="payment-message" id="recent-payments-message" role="status" aria-live="polite"></p>
+        <div class="table-wrap">
+          <table class="payments-table">
+            <thead>
+              <tr>
+                <th scope="col">Recibo</th>
+                <th scope="col">Socio</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Método</th>
+                <th scope="col">Referencia</th>
+                <th scope="col">Monto recibido</th>
+              </tr>
+            </thead>
+            <tbody id="payments-table-body">
+              <tr><td class="empty-row" colspan="6">Cargando recibos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <p class="payments-footer">Los pagos registrados quedan en el historial financiero.</p>
+    </main>
+  </body>
+</html>
